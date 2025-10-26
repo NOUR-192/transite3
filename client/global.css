@@ -1,0 +1,288 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Janna+LT:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --brand-blue: 224 100% 50%;
+    --brand-orange: 12 76% 61%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .stagger-item {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+
+  .stagger-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Processes active state mirrors desktop hover */
+  .active-slide .process-overlay {
+    opacity: 0.45 !important;
+  }
+
+  .active-slide .process-title {
+    transform: translateY(0) !important;
+  }
+
+  .active-slide .process-desc {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+  /* Process text left positioning responsive */
+  .process-text-left {
+    left: 36px;
+  }
+
+  .sswe {
+    width: 113%;
+  }
+  
+
+  .process-text-bottom{
+    bottom: 88px;
+  }
+
+  
+
+  @media (max-width: 767px) {
+    .process-text-left {
+      left: 20px !important;
+    }
+    .sswe {
+      width: 100% !important;
+    }
+    .process-text-bottom{
+      bottom: 102px !important;
+    }
+  }
+
+  .mobile-padding-bottom {
+    padding-bottom: 128px;
+  }
+
+  @media (max-width: 640px) {
+    .mobile-padding-bottom {
+      padding-bottom: 92px !important;
+    }
+  }
+
+  .faqs-watermark {
+    font-size: 140px;
+    bottom: 405px;
+  }
+
+  @media (max-width: 767px) {
+    .faqs-watermark {
+      font-size: 78px !important;
+      bottom: 256px !important;
+    }
+  }
+
+  /* Page enter animation */
+  .page-enter {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .page-enter.page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+
+  /* Generic reveal-on-scroll */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 700ms ease, transform 700ms ease;
+    will-change: opacity, transform;
+  }
+
+  .reveal-on-scroll.reveal-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  /* Intro commas styling */
+  .intro-commas > span:nth-child(1), .intro-commas > span:nth-child(3) {
+    font-size: 58px;
+    color: #0046ff;
+    font-weight: 700;
+    letter-spacing: 2px; /* small space between the two commas */
+    display: inline-block;
+    line-height: 0.9;
+    transform-origin: center;
+    white-space: nowrap;
+  }
+
+  .intro-commas > span:nth-child(1) {
+    transform: rotate(180deg);
+    margin-right: -4px; /* slightly closer to text */
+  }
+
+  .intro-commas > span:nth-child(3) {
+    margin-left: -4px; /* slightly closer to text */
+  }
+
+  /* Pseudo-element version for single container commas */
+  .intro-commas-single {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .intro-commas-single::before,
+  .intro-commas-single::after {
+    content: ",,";
+    color: #0046ff;
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 0.9;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 -6px;
+    white-space: nowrap;
+  }
+
+  .intro-commas-single::before {
+    transform: rotate(180deg);
+    margin-right: 2px;
+  }
+
+  .intro-commas-single::after {
+    margin-left: 2px;
+  }
+
+  .intro-commas-single > span[aria-hidden] {
+    display: none !important;
+  }
+}
